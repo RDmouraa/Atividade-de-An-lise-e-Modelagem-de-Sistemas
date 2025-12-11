@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDenúncia - Sistema de Monitoramento</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #1a472a; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { background: white; border-radius: 15px; padding: 40px; width: 100%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        h1 { color: #2d5a27; text-align: center; margin-bottom: 10px; font-size: 2.5rem; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+        h2 { color: #2d5a27; margin: 25px 0 15px 0; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        input, select { width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        input:focus, select:focus { border-color: #2d5a27; outline: none; }
+        .btn { background: #2d5a27; color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn:hover { background: #1a472a; }
+        .btn-secondary { background: #4a7c59; }
+        .separator { text-align: center; margin: 25px 0; color: #666; }
+        .demo { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 25px; border-left: 4px solid #2d5a27; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>  EcoDenúncia</h1>
+        <p class="subtitle">Sistema de Monitoramento de Desmatamento</p>
+        
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Digite seu e-mail" required>
+            <input type="password" id="loginPassword" placeholder="Digite sua senha" required>
+            <button type="submit" class="btn">Entrar no Sistema</button>
+        </form>
+        
+        <div class="separator">ou crie uma conta</div>
+        
+        <h2>Cadastro</h2>
+        <form id="registerForm">
+            <input type="text" id="registerName" placeholder="Nome completo" required>
+            <input type="email" id="registerEmail" placeholder="E-mail para cadastro" required>
+            <select id="registerType">
+                <option value="usuario">Usuário Comum</option>
+                <option value="admin">Administrador</option>
+            </select>
+            <input type="password" id="registerPassword" placeholder="Crie uma senha" required>
+            <button type="submit" class="btn btn-secondary">Cadastrar Nova Conta</button>
+        </form>
+        
+        <div class="demo">
+            <p><strong> Credenciais para teste:</strong></p>
+            <p>        ADM: admin@ecodenuncia.com / senha: 123</p>
+            <p>        Usuário comum: usuario@teste.com / senha: 123</p>
+        </div>
+    </div>
+
+    <script>
+        // Criar dados iniciais
+        if (!localStorage.getItem('ecodenuncia_users')) {
+            const users = [
+                {id: 1, name: "Administrador", email: "admin@ecodenuncia.com", password: "123", type: "admin"},
+                {id: 2, name: "Usuário Teste", email: "usuario@teste.com", password: "123", type: "usuario"}
+            ];
+            localStorage.setItem('ecodenuncia_users', JSON.stringify(users));
+        }
+        
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const users = JSON.parse(localStorage.getItem('ecodenuncia_users'));
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                alert("✅ Login bem-sucedido!\nBem-vindo, " + user.name + "!");
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                window.location.href = "dashboard.html";
+            } else {
+                alert("❌ E-mail ou senha incorretos!");
+            }
+        });
+        
+        // Cadastro
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const type = document.getElementById('registerType').value;
+            
+            const users = JSON.parse(localStorage.getItem('ecodenuncia_users'));
+            if (users.find(u => u.email === email)) {
+                alert("❌ Este e-mail já está cadastrado!");
+                return;
+            }
+            
+            const newUser = {id: users.length + 1, name: name, email: email, password: password, type: type};
+            users.push(newUser);
+            localStorage.setItem('ecodenuncia_users', JSON.stringify(users));
+            
+            alert("✅ Cadastro realizado com sucesso!");
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = "";
+        });
+    </script>
+</body>
+</html>

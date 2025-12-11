@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - EcoDenúncia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🌳 Painel Administrativo</div>
+        <div class="nav-user" id="currentUser"></div>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+    </nav>
+
+    <div class="container">
+        <h1>Todas as Denúncias</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total</h3>
+                <p id="totalCount">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pendentes</h3>
+                <p id="pendenteCount">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Vistas</h3>
+                <p id="vistoCount">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Resolvidas</h3>
+                <p id="resolvidoCount">0</p>
+            </div>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuário</th>
+                    <th>Título</th>
+                    <th>Local</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="adminTable">
+                <!-- Dados carregados pelo JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

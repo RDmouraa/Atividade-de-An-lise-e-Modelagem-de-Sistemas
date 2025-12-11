@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Painel - EcoDenúncia</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            margin: 0;
+        }
+        
+        .topo {
+            background: darkgreen;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .conteudo {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        h1 {
+            color: darkgreen;
+            margin-bottom: 20px;
+        }
+        
+        .botao {
+            background: darkgreen;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .denuncia {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid orange;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .denuncia h3 {
+            color: darkgreen;
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .pendente { background: #fff3cd; color: #856404; }
+        .visto { background: #cce5ff; color: #004085; }
+        .resolvido { background: #d4edda; color: #155724; }
+        
+        .admin-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .admin-link a {
+            color: darkgreen;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .sair-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topo">
+    <div style="font-weight: bold; font-size: 18px;">🌳 EcoDenúncia</div>
+    <div>Administrador</div>
+    <button class="sair-btn" onclick="sair()">SAIR</button>
+</div>
+
+<div class="conteudo">
+    <h1>📋 Minhas Denúncias</h1>
+    
+    <button class="botao" onclick="window.location.href='nova-denuncia.html'">
+        + Nova Denúncia
+    </button>
+    
+    <div id="listaDenuncias">
+        <!-- Denúncias vão aparecer aqui automaticamente -->
+        <div class="denuncia">
+            <h3>Desmatamento na Amazônia</h3>
+            <p><strong>📍 Local:</strong> Amazônia, Pará</p>
+            <p><strong>📝 Descrição:</strong> Área de floresta sendo desmatada ilegalmente</p>
+            <p><strong>📅 Data:</strong> 10/03/2024</p>
+            <span class="status pendente">PENDENTE</span>
+        </div>
+        
+        <div class="denuncia">
+            <h3>Queimada em área protegida</h3>
+            <p><strong>📍 Local:</strong> Chapada dos Veadeiros, GO</p>
+            <p><strong>📝 Descrição:</strong> Fogo atingindo reserva ambiental</p>
+            <p><strong>📅 Data:</strong> 09/03/2024</p>
+            <span class="status visto">VISTO</span>
+        </div>
+    </div>
+    
+    <div class="admin-link">
+        <a href="admin.html">🔧 Acessar Painel Administrativo</a>
+    </div>
+</div>
+
+<script>
+// Função para sair
+function sair() {
+    if (confirm("Tem certeza que quer sair?")) {
+        window.location.href = "index.html";
+    }
+}
+
+// Função para carregar denúncias do localStorage
+function carregarMinhasDenuncias() {
+    try {
+        var denunciasSalvas = localStorage.getItem('denuncias');
+        
+        if (denunciasSalvas) {
+            var denuncias = JSON.parse(denunciasSalvas);
+            var container = document.getElementById('listaDenuncias');
+            
+            // Limpar denúncias de exemplo
+            container.innerHTML = '';
+            
+            // Adicionar cada denúncia salva
+            denuncias.forEach(function(denuncia) {
+                var statusClass = denuncia.status || 'pendente';
+                var statusText = statusClass.toUpperCase();
+                
+                var html = `
+                    <div class="denuncia">
+                        <h3>${denuncia.titulo || 'Sem título'}</h3>
+                        <p><strong>📍 Local:</strong> ${denuncia.local || 'Não informado'}</p>
+                        <p><strong>📝 Descrição:</strong> ${denuncia.descricao || 'Sem descrição'}</p>
+                        <p><strong>📅 Data:</strong> ${denuncia.data || 'Não informada'}</p>
+                        <p><strong>🗂️ Tipo:</strong> ${denuncia.tipo || 'Não informado'}</p>
+                        <span class="status ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+                
+                container.innerHTML += html;
+            });
+        }
+    } catch (erro) {
+        console.log("Erro ao carregar denúncias:", erro);
+    }
+}
+
+// Carregar denúncias quando a página abrir
+window.onload = carregarMinhasDenuncias;
+</script>
+
+</body>
+</html>

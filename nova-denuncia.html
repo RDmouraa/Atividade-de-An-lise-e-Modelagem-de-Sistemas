@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Denúncia - EcoDenúncia</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        
+        .topo {
+            background: darkgreen;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .formulario {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: darkgreen;
+            margin-bottom: 20px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            height: 100px;
+        }
+        
+        .botoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-salvar {
+            background: darkgreen;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-voltar {
+            background: gray;
+            color: white;
+        }
+        
+        .info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .voltar {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topo">
+    <div style="font-weight: bold; font-size: 18px;">📝 Nova Denúncia</div>
+    <a href="dashboard.html" class="voltar">← Voltar</a>
+</div>
+
+<div class="formulario">
+    <h1>Registrar Nova Denúncia</h1>
+    
+    <form id="formDenuncia">
+        <input type="text" 
+               id="titulo" 
+               placeholder="Título da denúncia" 
+               required>
+        
+        <input type="text" 
+               id="local" 
+               placeholder="Localização (cidade, estado)" 
+               required>
+        
+        <input type="date" 
+               id="data" 
+               required>
+        
+        <textarea id="descricao" 
+                  placeholder="Descreva o que está acontecendo..." 
+                  required></textarea>
+        
+        <select id="tipo">
+            <option value="desmatamento">🌳 Desmatamento</option>
+            <option value="queimada">🔥 Queimada</option>
+            <option value="extracao">🪓 Extração Ilegal</option>
+            <option value="outro">❓ Outro</option>
+        </select>
+        
+        <div class="info">
+            <p><strong> Dicas para uma boa denúncia:</strong></p>
+            <p>• Seja específico sobre o local</p>
+            <p>• Descreva detalhes importantes</p>
+            <p>• Sua denúncia será analisada</p>
+        </div>
+        
+        <div class="botoes">
+            <button type="button" class="btn btn-voltar" onclick="window.location.href='dashboard.html'">
+                Cancelar
+            </button>
+            <button type="submit" class="btn btn-salvar">
+                ✅ Salvar Denúncia
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Configurar data atual como padrão
+    document.getElementById('data').valueAsDate = new Date();
+    
+    // Quando enviar o formulário
+    document.getElementById('formDenuncia').onsubmit = function(e) {
+        e.preventDefault();
+        
+        // Pegar valores dos campos
+        var titulo = document.getElementById('titulo').value.trim();
+        var local = document.getElementById('local').value.trim();
+        var data = document.getElementById('data').value;
+        var descricao = document.getElementById('descricao').value.trim();
+        var tipo = document.getElementById('tipo').value;
+        
+        // Validar campos
+        if (!titulo || !local || !data || !descricao) {
+            alert("⚠️ Preencha todos os campos!");
+            return;
+        }
+        
+        // Formatar data
+        var dataFormatada = new Date(data).toLocaleDateString('pt-BR');
+        
+        // Criar ID simples
+        var id = "DEN-" + new Date().getTime();
+        
+        // Criar objeto da denúncia
+        var novaDenuncia = {
+            id: id,
+            titulo: titulo,
+            local: local,
+            data: dataFormatada,
+            descricao: descricao,
+            tipo: tipo,
+            status: "pendente"
+        };
+        
+        // Salvar no localStorage
+        var denuncias = JSON.parse(localStorage.getItem('denuncias')) || [];
+        denuncias.push(novaDenuncia);
+        localStorage.setItem('denuncias', JSON.stringify(denuncias));
+        
+        // Mensagem de sucesso
+        alert("✅ Denúncia salva com sucesso!\n\nProtocolo: " + id);
+        
+        // Voltar para dashboard
+        window.location.href = "dashboard.html";
+    };
+    
+    // Focar no primeiro campo
+    window.onload = function() {
+        document.getElementById('titulo').focus();
+    };
+</script>
+
+</body>
+</html>
